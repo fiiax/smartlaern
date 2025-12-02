@@ -1,0 +1,57 @@
+<div class="container mt-4">
+    <h2 class="mb-4">Available Courses</h2>
+
+    @if (isLoading) {
+    <div class="d-flex justify-content-center my-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+    }
+
+    @if (errorMessage) {
+    <div class="alert alert-danger text-center" role="alert">
+        {{ errorMessage }}
+    </div>
+    }
+
+    @if (!isLoading && !errorMessage) {
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover align-middle mb-0 bg-white">
+            <thead class="bg-light">
+                <tr>
+                    <th scope="col" class="ps-4">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Instructor</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (course of courses; track course.uid) {
+                <tr (click)="viewCourse(course.uid)" style="cursor: pointer;">
+                    <td class="ps-4">
+                        <div class="d-flex align-items-center">
+                            @if (course.course_thumbnail) {
+                            <img [src]="course.course_thumbnail" [alt]="course.course_name" class="rounded me-3"
+                                style="width: 50px; height: 50px; object-fit: cover;">
+                            }
+                            <div class="fw-bold text-dark">{{ course.course_name }}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="text-muted small text-truncate" style="max-width: 300px;">
+                            {{ course.course_description }}
+                        </div>
+                    </td>
+                    <td>{{ course.course_author }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>
+@if (!isLoading && !errorMessage && courses.length === 0) {
+<div class="no-courses">
+    <p>No courses available at the moment.</p>
+</div>
+}
